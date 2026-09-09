@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Converter</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS moved to external file -->
+    <link rel="stylesheet" href="currency.css">
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10">
+                <div class="converter-container">
+                    <!-- Title -->
+                    <h1 class="title">Currency Converter</h1>
+                    
+                    <!-- Currency Selection Form -->
+                    <form id="currencyForm">
+                        <div class="row">
+                            <!-- From Currency -->
+                            <div class="col-md-5">
+                                <label for="fromCurrency" class="form-label">From Currency</label>
+                                <select class="form-select" id="fromCurrency" required>
+                                    <option value="">Select Currency</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Swap Button -->
+                            <div class="col-md-2 d-flex align-items-end justify-content-center">
+                                <button type="button" class="swap-btn" id="swapBtn" title="Swap currencies">
+                                    ⇄
+                                </button>
+                            </div>
+                            
+                            <!-- To Currency -->
+                            <div class="col-md-5">
+                                <label for="toCurrency" class="form-label">To Currency</label>
+                                <select class="form-select" id="toCurrency" required>
+                                    <option value="">Select Currency</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <!-- Amount Input -->
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <label for="amount" class="form-label">Amount</label>
+                                <input type="number" class="form-control" id="amount" 
+                                       placeholder="Enter Amount" min="0" step="0.01" required>
+                            </div>
+                        </div>
+                        
+                        <!-- Convert Button -->
+                        <div class="row mt-4">
+                            <div class="col-12 text-center">
+                                <button type="submit" class="btn btn-primary convert-btn" id="convertBtn">
+                                    Convert
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                    
+                    <!-- Result Container -->
+                    <div class="result-container" id="resultContainer">
+                        <p class="result-text" id="resultText">Result: [Converted Amount] [To Currency]</p>
+                    </div>
+                    
+                    <!-- Error Message Container -->
+                    <div id="errorContainer"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JavaScript moved to external file -->
+    <script src="currency.js"></script>
+</body>
+</html>
